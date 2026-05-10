@@ -22,8 +22,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy project files
 COPY . .
 
-# Create volume for SQLite database (ignored when using PostgreSQL)
-VOLUME ["/app/data"]
+# For persistent storage (e.g. SQLite), attach a Railway Volume to /app/data
+# via the Railway dashboard. Do not use Docker VOLUME — it is not supported on Railway.
 
 # Expose port for WhatsApp webhook server
 EXPOSE 8000
